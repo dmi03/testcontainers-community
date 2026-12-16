@@ -54,6 +54,7 @@ lint = [
 ]
 # Libraries used only during testing; do not duplicate dependencies from project.optional-dependencies.
 test = [
+    "meilisearch>=0.34.0",
     "pytest>=8.3.0",
     "pytest-cov>=6.0.0",
 ]
