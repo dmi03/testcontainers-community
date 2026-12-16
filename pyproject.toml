@@ -1,0 +1,131 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "testcontainers_community"
+version = "0.1.0"
+description = "Community-maintained additional modules for testcontainers-python"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+keywords = ["testcontainers", "docker", "testing", "containers"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Testing",
+    "Typing :: Typed",
+]
+dependencies = [
+    "testcontainers>=4.15.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/dmi03/testcontainers-community"
+Repository = "https://github.com/dmi03/testcontainers-community"
+Issues = "https://github.com/dmi03/testcontainers-community/issues"
+
+[project.optional-dependencies]
+# Additional dependencies for individual modules (following testcontainers-python).
+# Every module must have an entry here, even an empty list if it has no extra dependencies:
+# example = ["example-client>=1.0"]
+# example_no_deps = []
+all = []
+
+[dependency-groups]
+lint = [
+    "mypy>=1.14.0",
+    "ruff>=0.9.0",
+]
+# Libraries used only during testing; do not duplicate dependencies from project.optional-dependencies.
+test = [
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["testcontainers_community"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+fix = true
+
+[tool.ruff.lint]
+select = [
+    "YTT",
+    "B",
+    "A",
+    "C4",
+    "T10",
+    "T20",
+    "PT",
+    "SIM",
+    "TID",
+    "TC",
+    "I",
+    "C90",
+    "E",
+    "W",
+    "F",
+    "PGH",
+    "UP",
+    "RUF",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["testcontainers_community"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.10"
+namespace_packages = true
+explicit_package_bases = true
+pretty = true
+show_error_codes = true
+warn_return_any = true
+strict = true
+enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+check_untyped_defs = true
+disable_error_code = ["no-untyped-def"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers --strict-config --cov=testcontainers_community --cov-report=term-missing"
+markers = [
+    "integration: marks tests that spin up Docker containers",
+]
+
+[tool.coverage.run]
+source = ["testcontainers_community"]
+branch = true
+omit = [
+    "*/tests/*",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+exclude_also = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+    "@abstractmethod",
+    "raise NotImplementedError",
+    "^\\s*\\.\\.\\.\\s*$",
+]
