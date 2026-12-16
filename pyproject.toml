@@ -41,6 +41,11 @@ Issues = "https://github.com/dmi03/testcontainers-community/issues"
 all = []
 
 [dependency-groups]
+docs = [
+    "mkdocs>=1.6.1,<2",
+    "mkdocs-material>=9.6.0",
+    "mkdocstrings[python]>=0.29.0",
+]
 lint = [
     "mypy>=1.14.0",
     "ruff>=0.9.0",
