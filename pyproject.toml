@@ -40,7 +40,7 @@ Issues = "https://github.com/dmi03/testcontainers-community/issues"
 # Every module must have an entry here, even an empty list if it has no extra dependencies:
 # example = ["example-client>=1.0"]
 # example_no_deps = []
-all = []
+meilisearch = []
 
 [dependency-groups]
 docs = [
