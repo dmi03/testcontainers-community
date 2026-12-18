@@ -48,3 +48,7 @@ To install optional dependencies for a specific module (following the `testconta
 | --- | --- | --- | --- |
 | Meilisearch | `MeilisearchContainer` | `getmeili/meilisearch:v1.53` | [Meilisearch](modules/meilisearch.md) |
 
+## Contributing
+
+Want to add a new container module or improve an existing one? Check out the [Contributing Guide](https://github.com/dmi03/testcontainers-community/blob/main/CONTRIBUTING.md) for setup steps, module conventions, and commit guidelines.
+
