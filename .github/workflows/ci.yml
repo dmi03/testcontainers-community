@@ -38,7 +38,10 @@ jobs:
         run: uv run ruff format --check .
 
       - name: Run mypy
-        run: uv run mypy testcontainers_community tests
+        run: uv run mypy testcontainers_community tests scripts
+
+      - name: Validate container modules
+        run: uv run python scripts/check_modules.py
 
   docs:
     name: Build Docs
