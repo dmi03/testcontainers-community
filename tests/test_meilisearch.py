@@ -5,6 +5,7 @@ from meilisearch.errors import MeilisearchApiError
 from testcontainers_community import MeilisearchContainer
 
 
+@pytest.mark.integration
 def test_docker_run_meilisearch():
     with MeilisearchContainer() as meili:
         client = Client(meili.get_connection_url(), meili.get_master_key())
@@ -18,6 +19,7 @@ def test_docker_run_meilisearch():
         assert index.search("Movie")["hits"][0]["id"] == 1
 
 
+@pytest.mark.integration
 def test_docker_run_meilisearch_requires_master_key():
     with MeilisearchContainer() as meili:
         client = Client(meili.get_connection_url())
