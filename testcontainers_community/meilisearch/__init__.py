@@ -37,10 +37,11 @@ class MeilisearchContainer(DockerContainer):
         if self.meili_env == "production" and len(self.master_key.encode()) < 16:
             raise ValueError("master key must be at least 16 bytes when MEILI_ENV=production")
 
-        self.with_exposed_ports(self.port)
         self.with_env("MEILI_ENV", self.meili_env)
         self.with_env("MEILI_MASTER_KEY", self.master_key)
         self.with_env("MEILI_NO_ANALYTICS", "true")
+        self.with_exposed_ports(self.port)
+        self.with_env("MEILI_HTTP_ADDR", f"0.0.0.0:{self.port}")
 
         self.waiting_for(HttpWaitStrategy(self.port, "/health"))
 
