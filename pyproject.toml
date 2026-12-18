@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Community-maintained additional modules for testcontainers-python"
 readme = "README.md"
 license = "Apache-2.0"
+authors = [{ name = "dmi03", email = "me@dmi03.com" }]
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 keywords = ["testcontainers", "docker", "testing", "containers"]
