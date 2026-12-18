@@ -1,3 +1,5 @@
-from .meilisearch import MeilisearchContainer
+from importlib.metadata import version
 
-__all__ = ["MeilisearchContainer"]
+__version__ = version("testcontainers_community")
+
+__all__ = ["__version__"]
