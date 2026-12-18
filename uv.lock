@@ -1902,7 +1902,7 @@ test = [
 
 [package.metadata]
 requires-dist = [{ name = "testcontainers", specifier = ">=4.15.0" }]
-provides-extras = ["all"]
+provides-extras = ["meilisearch"]
 
 [package.metadata.requires-dev]
 docs = [
