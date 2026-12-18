@@ -2,7 +2,7 @@ import pytest
 from meilisearch import Client
 from meilisearch.errors import MeilisearchApiError
 
-from testcontainers_community import MeilisearchContainer
+from testcontainers_community.meilisearch import MeilisearchContainer
 
 
 @pytest.mark.integration

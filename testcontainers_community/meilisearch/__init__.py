@@ -12,7 +12,7 @@ class MeilisearchContainer(DockerContainer):
     Example:
         ```python
         from meilisearch import Client
-        from testcontainers_community import MeilisearchContainer
+        from testcontainers_community.meilisearch import MeilisearchContainer
 
         with MeilisearchContainer() as meili:
             client = Client(meili.get_connection_url(), meili.get_master_key())
