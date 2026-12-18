@@ -32,6 +32,7 @@ dependencies = [
 
 [project.urls]
 Homepage = "https://github.com/dmi03/testcontainers-community"
+Documentation = "https://testcontainers-community.dmi03.com"
 Repository = "https://github.com/dmi03/testcontainers-community"
 Issues = "https://github.com/dmi03/testcontainers-community/issues"
 
